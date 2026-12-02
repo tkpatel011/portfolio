@@ -1,27 +1,67 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23171A21'/><text x='50%' y='68%' font-family='system-ui, -apple-system, sans-serif' font-weight='800' font-size='52' fill='%238FAE5D' text-anchor='middle'>TK</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Tej Kalola - Computer Science Student, Competitive Programmer, and Full Stack Developer. Skilled in C++, React, Node.js, DSA, and Web Development." />
-    <meta name="keywords" content="Tej Kalola, Computer Science, Competitive Programming, Codeforces, LeetCode, React, Full Stack Developer, Nirma University" />
+    <meta
+      name="description"
+      content="Tej Kalola — B.Tech Computer Science & Engineering student at Nirma University. Software Developer, Full Stack Engineer, and Competitive Programmer (Codeforces Pupil, LeetCode Knight)."
+    />
+    <meta
+      name="keywords"
+      content="Tej Kalola, Software Engineer, Full Stack Developer, Competitive Programming, Nirma University, C++, React, Node.js, Codeforces, LeetCode"
+    />
     <meta name="author" content="Tej Kalola" />
+    <meta name="robots" content="index, follow" />
     <meta name="google-site-verification" content="4FoLDoPmG0j4bAq31Zr-BD-7gEBDg_97czgV8ACA3tM" />
-    
-    <!-- Open Graph / Social Media -->
-    <meta property="og:title" content="Tej Kalola | Computer Science & Full Stack Developer" />
-    <meta property="og:description" content="Portfolio of Tej Kalola - Computer Science Student, Competitive Programmer, and Full Stack Developer." />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1115" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:site_name" content="Tej Kalola" />
+    <meta property="og:title" content="Tej Kalola | Software Developer &amp; CSE Student" />
+    <meta
+      property="og:description"
+      content="Developer portfolio of Tej Kalola — B.Tech CSE at Nirma University. Full Stack Web Development, Generative AI, and Competitive Programming."
+    />
     <meta property="og:type" content="website" />
-    
+    <meta property="og:url" content="https://tejkalola.netlify.app/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Tej Kalola | Software Developer &amp; CSE Student" />
+    <meta
+      name="twitter:description"
+      content="Full Stack Software Development, Generative AI applications, and Competitive Programming."
+    />
+
+    <link rel="canonical" href="https://tejkalola.netlify.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    
-    <title>Tej Kalola | CS Student & Competitive Programmer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Tej Kalola | Software Developer &amp; CSE Student</title>
+
+    <!-- Prevent theme flash on initial load -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored ? stored === 'dark' : prefersDark;
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
   </head>
-  <body class="bg-[#0F1115] text-[#F5F5F5] font-sans selection:bg-[#8FAE5D]/30 selection:text-[#A7C97D] antialiased overflow-x-hidden">
+  <body class="antialiased overflow-x-hidden">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

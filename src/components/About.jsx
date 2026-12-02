@@ -1,162 +1,183 @@
-import React from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaGraduationCap, FaLaptopCode, FaCheckCircle } from 'react-icons/fa';
+import { GraduationCap, UserCheck } from 'lucide-react';
 import { personalDetails } from '../data/portfolioData';
 
-const highlights = [
-  "Competitive Programming",
-  "Full Stack Development",
-  "AI Projects",
-  "IoT Projects",
-  "Problem Solving",
-  "Education"
-];
-
 const About = () => {
+  const [mobileTab, setMobileTab] = useState('background');
+
   return (
-    <section id="about" className="py-12 sm:py-16 bg-[#171A21] relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+    <section
+      id="about"
+      className="py-10 sm:py-16 lg:py-20 bg-[var(--bg-secondary)] border-b border-[var(--border-subtle)]"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
         {/* Section Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 15 }}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center space-y-2 mb-8"
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.35 }}
+          className="max-w-2xl space-y-2"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1D212B] border border-[#2A303F] text-xs font-semibold text-[#8FAE5D] uppercase tracking-wider">
+          <p className="text-xs sm:text-sm font-mono font-semibold uppercase tracking-wider text-[var(--accent-text)]">
             About Me
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F5F5F5]">
-            Architecting Code & <span className="text-olive-gradient">Solving Complex Problems</span>
+          </p>
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+            Background &amp; Education
           </h2>
-          <p className="text-sm sm:text-base text-[#B8BDC8] max-w-2xl mx-auto">
-            A background summary of my academic achievements, engineering focus, and software development journey.
+          <p className="text-sm sm:text-base text-[var(--text-secondary)]">
+            Academic foundation in computer science paired with practical software engineering and algorithmic problem-solving.
           </p>
         </motion.div>
 
-        {/* Highlight Badges Bar */}
-        <div className="flex flex-wrap justify-center gap-2.5 mb-8">
-          {highlights.map((item) => (
-            <div
-              key={item}
-              className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1D212B] border border-[#2A303F] text-xs font-medium text-[#F5F5F5]"
-            >
-              <FaCheckCircle className="text-[#8FAE5D] text-xs" />
-              <span>{item}</span>
-            </div>
-          ))}
+        {/* Mobile Segmented Tab Switcher */}
+        <div
+          role="tablist"
+          aria-label="About sections"
+          className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] lg:hidden"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mobileTab === 'background'}
+            onClick={() => setMobileTab('background')}
+            className={`py-2 px-3 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
+              mobileTab === 'background'
+                ? 'bg-[var(--accent)] text-[var(--accent-on-solid)]'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            Background
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mobileTab === 'education'}
+            onClick={() => setMobileTab('education')}
+            className={`py-2 px-3 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
+              mobileTab === 'education'
+                ? 'bg-[var(--accent)] text-[var(--accent-on-solid)]'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            Education
+          </button>
         </div>
 
-        {/* Two-Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Column 1: Bio */}
+        {/* Two-Column Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Narrative Bio */}
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-6 space-y-6"
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.35 }}
+            className={`lg:col-span-6 surface-card p-5 sm:p-8 space-y-4 sm:space-y-5 ${
+              mobileTab === 'background' ? 'block' : 'hidden lg:block'
+            }`}
           >
-            <div className="card-craft p-6 sm:p-8 space-y-5">
-              <div className="flex items-center gap-3 border-b border-[#2A303F] pb-4">
-                <div className="p-2.5 rounded-[10px] bg-[#8FAE5D]/15 text-[#8FAE5D]">
-                  <FaLaptopCode size={20} />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-[#F5F5F5]">Professional Background</h3>
-                  <p className="text-xs text-[#B8BDC8]">Computer Science & Full Stack Software Engineer</p>
-                </div>
+            <div className="flex items-center gap-3.5 pb-3.5 border-b border-[var(--border-subtle)]">
+              <div className="p-2.5 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-text)]">
+                <UserCheck className="w-5 h-5" />
               </div>
+              <div>
+                <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+                  Professional Background
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--text-muted)]">
+                  Computer Science &amp; Full Stack Software Development
+                </p>
+              </div>
+            </div>
 
-              <p className="text-xs sm:text-sm text-[#B8BDC8] leading-relaxed">
-                {personalDetails.about.intro}
+            <div className="space-y-3 sm:space-y-4 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+              {personalDetails.about.paragraphs.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </div>
+
+            <div className="p-4 sm:p-5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] space-y-1.5">
+              <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent-text)]">
+                Career Objective
               </p>
-
-              <div className="space-y-2">
-                <h4 className="text-xs font-bold text-[#8FAE5D] uppercase tracking-wider font-mono">My Journey</h4>
-                <p className="text-xs sm:text-sm text-[#B8BDC8] leading-relaxed">
-                  {personalDetails.about.journey}
-                </p>
-              </div>
-
-              <div className="space-y-2">
-                <h4 className="text-xs font-bold text-[#8FAE5D] uppercase tracking-wider font-mono">Interests & Focus</h4>
-                <p className="text-xs sm:text-sm text-[#B8BDC8] leading-relaxed">
-                  {personalDetails.about.interests}
-                </p>
-              </div>
-
-              <div className="p-4 rounded-[12px] bg-[#0F1115] border border-[#2A303F] space-y-1.5">
-                <h4 className="text-xs font-bold text-[#A7C97D] uppercase tracking-wider font-mono">Career Objective</h4>
-                <p className="text-xs text-[#B8BDC8] leading-relaxed">
-                  {personalDetails.about.objective}
-                </p>
-              </div>
+              <p className="text-sm sm:text-base text-[var(--text-primary)] leading-relaxed">
+                {personalDetails.about.objective}
+              </p>
             </div>
           </motion.div>
 
-          {/* Column 2: Education Timeline */}
+          {/* Education Timeline */}
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="lg:col-span-6 space-y-6"
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.35, delay: 0.05 }}
+            className={`lg:col-span-6 surface-card p-5 sm:p-8 space-y-4 sm:space-y-5 ${
+              mobileTab === 'education' ? 'block' : 'hidden lg:block'
+            }`}
           >
-            <div className="card-craft p-6 sm:p-8 space-y-6">
-              <div className="flex items-center gap-3 border-b border-[#2A303F] pb-4">
-                <div className="p-2.5 rounded-[10px] bg-[#A7C97D]/15 text-[#A7C97D]">
-                  <FaGraduationCap size={20} />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-[#F5F5F5]">Education</h3>
-                  <p className="text-xs text-[#B8BDC8]">Academic foundation & coursework</p>
-                </div>
+            <div className="flex items-center gap-3.5 pb-3.5 border-b border-[var(--border-subtle)]">
+              <div className="p-2.5 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-text)]">
+                <GraduationCap className="w-5 h-5" />
               </div>
+              <div>
+                <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+                  Education
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--text-muted)]">
+                  Academic track &amp; coursework
+                </p>
+              </div>
+            </div>
 
-              {/* Education List */}
-              <div className="space-y-4">
-                {personalDetails.education.map((edu) => (
-                  <div key={edu.institution} className="space-y-2 bg-[#0F1115] p-4 rounded-[12px] border border-[#2A303F]">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="text-sm sm:text-base font-bold text-[#F5F5F5]">{edu.institution}</h4>
-                      <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#1D212B] text-[#A7C97D] border border-[#2A303F]">
-                        {edu.period}
-                      </span>
+            <div className="space-y-3.5">
+              {personalDetails.education.map((edu) => (
+                <div
+                  key={edu.institution}
+                  className="p-4 sm:p-5 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] space-y-2"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <h4 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">
+                        {edu.institution}
+                      </h4>
+                      <p className="text-xs sm:text-sm font-medium text-[var(--accent-text)]">
+                        {edu.degree}
+                      </p>
                     </div>
-
-                    <div className="text-xs font-semibold text-[#8FAE5D]">
-                      {edu.degree} &bull; <span className="text-[#F5F5F5] font-mono">{edu.cgpa}</span>
-                    </div>
-
-                    <p className="text-xs text-[#B8BDC8] leading-relaxed">
-                      {edu.details}
-                    </p>
-
-                    {edu.coursework && (
-                      <div className="pt-1 flex flex-wrap gap-1.5">
-                        {edu.coursework.map(course => (
-                          <span 
-                            key={course} 
-                            className="text-[10px] px-2 py-0.5 rounded bg-[#1D212B] text-[#B8BDC8] border border-[#2A303F]"
-                          >
-                            {course}
-                          </span>
-                        ))}
-                      </div>
-                    )}
+                    <span className="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                      {edu.period}
+                    </span>
                   </div>
-                ))}
-              </div>
 
+                  <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-mono text-[var(--text-primary)]">
+                    <span className="font-semibold">{edu.score}</span>
+                    <span className="text-[var(--text-muted)]">&middot;</span>
+                    <span className="text-[var(--text-secondary)]">{edu.location}</span>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                    {edu.details}
+                  </p>
+
+                  {edu.coursework && (
+                    <div className="pt-1 hidden sm:flex flex-wrap gap-2">
+                      {edu.coursework.map((course) => (
+                        <span
+                          key={course}
+                          className="text-xs px-2.5 py-1 rounded-md bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-subtle)]"
+                        >
+                          {course}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
           </motion.div>
-
         </div>
-
       </div>
     </section>
   );

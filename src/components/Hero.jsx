@@ -1,116 +1,175 @@
-import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FaArrowRight, FaEnvelope, FaCode } from 'react-icons/fa';
-import { fetchCodeforcesStats, fetchLeetcodeStats } from '../services/apiServices';
-import { personalDetails } from '../data/portfolioData';
+import { ArrowRight, Mail, MapPin } from 'lucide-react';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import {
+  personalDetails,
+  fallbackCodeforcesStats,
+  fallbackLeetcodeStats,
+} from '../data/portfolioData';
 
-const Hero = () => {
-  const [cfStats, setCfStats] = useState(null);
-  const [lcStats, setLcStats] = useState(null);
-
-  useEffect(() => {
-    const loadHeroStats = async () => {
-      const cf = await fetchCodeforcesStats(personalDetails.handles.codeforces);
-      const lc = await fetchLeetcodeStats(personalDetails.handles.leetcode);
-      setCfStats(cf);
-      setLcStats(lc);
-    };
-
-    loadHeroStats();
-  }, []);
-
-  const cfSolved = cfStats?.problemsSolved || 775;
-  const lcSolved = lcStats?.totalSolved || 600;
-  const totalSolvedSum = cfSolved + lcSolved;
-  const cfRating = cfStats?.maxRating || 1396;
+const Hero = ({ cpSummary }) => {
+  const cfSolved = cpSummary?.cfSolved ?? fallbackCodeforcesStats.problemsSolved;
+  const lcSolved = cpSummary?.lcSolved ?? fallbackLeetcodeStats.totalSolved;
+  const cfMaxRating = cpSummary?.cfMaxRating ?? fallbackCodeforcesStats.maxRating;
+  const totalSolved = cfSolved + lcSolved;
 
   return (
-    <section id="hero" className="relative min-h-[80vh] pt-24 pb-12 flex items-center justify-center bg-[#0F1115]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          
-          {/* Main Hero Copy Column */}
-          <motion.div 
-            initial={{ opacity: 0, y: 15 }}
+    <section
+      id="home"
+      className="relative pt-24 pb-10 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-24 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
+          {/* Primary Identity & CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-7 space-y-4 text-left"
+            transition={{ duration: 0.4 }}
+            className="lg:col-span-7 space-y-6"
           >
-            {/* Main Title */}
-            <div className="space-y-2">
-              <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#F5F5F5]">
-                Hi, I'm <span className="text-olive-gradient">Tej Kalola</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--bg-secondary)] text-[var(--text-secondary)] text-xs sm:text-sm font-medium border border-[var(--border-subtle)]">
+              <span className="w-2 h-2 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+              <span>{personalDetails.availability}</span>
+            </div>
+
+            <div className="space-y-3">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.12]">
+                Hi, I&apos;m{' '}
+                <span className="text-[var(--accent-text)]">{personalDetails.name}</span>
               </h1>
-              
-              {/* Static Subtitle */}
-              <p className="text-sm sm:text-lg font-semibold text-[#A7C97D] font-mono leading-relaxed">
-                Computer Science Student | Competitive Programmer | Full Stack Developer
+              <p className="text-lg sm:text-xl font-semibold text-[var(--text-secondary)]">
+                {personalDetails.degree},{' '}
+                <span className="text-[var(--text-primary)]">{personalDetails.university}</span>
+              </p>
+              <p className="text-sm sm:text-base font-medium text-[var(--accent-text)]">
+                Software Development &middot; Full Stack Development &middot; Competitive Programming
               </p>
             </div>
 
-            {/* Short Introduction */}
-            <p className="text-base text-[#B8BDC8] leading-relaxed max-w-2xl">
-              I enjoy solving challenging algorithmic problems and building scalable web applications with modern technologies. My focus is on creating clean, efficient, and impactful software.
+            <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl">
+              {personalDetails.heroSummary}
             </p>
 
-            {/* Action Buttons */}
-            <div className="pt-2 flex flex-wrap items-center gap-4">
+            {/* Primary & Secondary CTAs + Social Profiles */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <a
                 href="#projects"
-                className="flex items-center gap-2 px-6 py-3 rounded-[12px] bg-[#8FAE5D] text-[#0F1115] font-semibold text-sm hover:bg-[#A7C97D] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-on-solid)] text-sm sm:text-base font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
               >
                 <span>View Projects</span>
-                <FaArrowRight className="text-xs" />
+                <ArrowRight className="w-4 h-4" />
               </a>
 
               <a
                 href="#contact"
-                className="flex items-center gap-2 px-6 py-3 rounded-[12px] bg-[#1D212B] text-[#F5F5F5] font-semibold text-sm border border-[#2A303F] hover:border-[#8FAE5D] hover:text-[#8FAE5D] transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] text-[var(--text-primary)] text-sm sm:text-base font-semibold border border-[var(--border-subtle)] hover:border-[var(--accent)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
-                <FaEnvelope className="text-xs text-[#8FAE5D]" />
+                <Mail className="w-4 h-4 text-[var(--accent-text)]" />
                 <span>Contact Me</span>
               </a>
+
+              <div className="flex items-center gap-2.5 sm:ml-1">
+                <a
+                  href={personalDetails.socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub Profile"
+                  title="GitHub (@kalolaTej)"
+                  className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent)] text-sm font-medium transition-colors"
+                >
+                  <FaGithub className="w-4 h-4" />
+                  <span>GitHub</span>
+                </a>
+
+                <a
+                  href={personalDetails.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn Profile"
+                  title="LinkedIn (Tej Kalola)"
+                  className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent)] text-sm font-medium transition-colors"
+                >
+                  <FaLinkedin className="w-4 h-4" />
+                  <span>LinkedIn</span>
+                </a>
+              </div>
             </div>
           </motion.div>
 
-          {/* Code Preview Column - Focused Purely on Competitive Programming */}
+          {/* Clean Executive Summary Card */}
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
+            transition={{ duration: 0.4, delay: 0.1 }}
             className="lg:col-span-5"
           >
-            <div className="card-craft overflow-hidden shadow-xl">
-              {/* Window Header */}
-              <div className="bg-[#171A21] px-4 py-3 border-b border-[#2A303F] flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-red-500/70" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500/70" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/70" />
+            <div className="surface-card overflow-hidden">
+              {/* Header */}
+              <div className="px-6 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-sm font-semibold text-[var(--text-primary)]">
+                    Profile Overview
+                  </h2>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    B.Tech CSE &middot; Nirma University
+                  </p>
                 </div>
-                <div className="flex items-center gap-2 text-xs font-mono text-[#B8BDC8]">
-                  <FaCode className="text-[#8FAE5D]" />
-                  <span>TejKalola.cpp</span>
+                <span className="inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+                  <MapPin className="w-3.5 h-3.5 text-[var(--accent-text)]" />
+                  Ahmedabad, IN
+                </span>
+              </div>
+
+              {/* Key Metrics Strip */}
+              <div className="grid grid-cols-2 divide-x divide-[var(--border-subtle)] border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]/60">
+                <div className="px-6 py-4">
+                  <div className="text-xs font-medium text-[var(--text-muted)]">
+                    B.Tech CSE CGPA
+                  </div>
+                  <div className="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+                    9.12{' '}
+                    <span className="text-sm font-normal text-[var(--text-muted)]">/ 10.0</span>
+                  </div>
                 </div>
-                <div className="text-[10px] text-[#8FAE5D] font-mono bg-[#8FAE5D]/10 px-2 py-0.5 rounded">
-                  C++20
+                <div className="px-6 py-4">
+                  <div className="text-xs font-medium text-[var(--text-muted)]">
+                    Problems Solved
+                  </div>
+                  <div className="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+                    {totalSolved.toLocaleString()}+
+                  </div>
                 </div>
               </div>
 
-              {/* Code Snippet - Purely CP & DSA Profile */}
-              <div className="p-5 font-mono text-xs sm:text-sm text-[#F5F5F5] space-y-2 bg-[#0F1115] overflow-x-auto leading-relaxed">
-                <div><span className="text-[#8FAE5D]">#include</span> <span className="text-amber-300">&lt;bits/stdc++.h&gt;</span></div>
-                <div><span className="text-[#8FAE5D]">using namespace</span> std;</div>
-                <div className="text-gray-500 pt-1">// Competitive Programmer Profile</div>
-                <div><span className="text-[#A7C97D]">struct</span> <span className="text-blue-400">CompetitiveProgrammer</span> &#123;</div>
-                <div className="pl-4 text-gray-300">string codeforces = <span className="text-amber-300">"Pupil (Max {cfRating})"</span>;</div>
-                <div className="pl-4 text-gray-300">string leetcode   = <span className="text-amber-300">"Knight (Top 4.73%)"</span>;</div>
-                <div className="pl-4 text-gray-300">int totalSolved   = <span className="text-[#A7C97D]">{totalSolvedSum}</span>; <span className="text-gray-500">// CF ({cfSolved}) + LC ({lcSolved})</span></div>
-                <div>&#125;;</div>
-              </div>
+              {/* Clean Structured Rows */}
+              <dl className="px-6 py-5 divide-y divide-[var(--border-subtle)] text-sm">
+                <div className="py-3 first:pt-0 flex items-center justify-between gap-4">
+                  <dt className="text-[var(--text-muted)]">Codeforces</dt>
+                  <dd className="font-medium text-[var(--text-primary)] text-right">
+                    Pupil &middot; Max {cfMaxRating} ({cfSolved} solved)
+                  </dd>
+                </div>
+                <div className="py-3 flex items-center justify-between gap-4">
+                  <dt className="text-[var(--text-muted)]">LeetCode</dt>
+                  <dd className="font-medium text-[var(--text-primary)] text-right">
+                    Knight &middot; Top 4.73% ({lcSolved} solved)
+                  </dd>
+                </div>
+                <div className="py-3 flex items-center justify-between gap-4">
+                  <dt className="text-[var(--text-muted)]">Internships</dt>
+                  <dd className="font-medium text-[var(--text-primary)] text-right">
+                    DRD Solution &middot; IBM SkillsBuild
+                  </dd>
+                </div>
+                <div className="py-3 last:pb-0 flex items-center justify-between gap-4">
+                  <dt className="text-[var(--text-muted)]">Core Stack</dt>
+                  <dd className="font-medium text-[var(--accent-text)] text-right">
+                    C++, JavaScript, React, Node.js
+                  </dd>
+                </div>
+              </dl>
             </div>
           </motion.div>
-
         </div>
       </div>
     </section>

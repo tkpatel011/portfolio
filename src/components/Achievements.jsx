@@ -1,89 +1,114 @@
-import React from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaTrophy, FaGraduationCap, FaCode, FaLaptopCode, FaAward } from 'react-icons/fa';
+import { Trophy, Award, Code2, GraduationCap, ChevronDown, ChevronUp } from 'lucide-react';
 import { achievementsData } from '../data/portfolioData';
 
-const getAchievementIcon = (category) => {
+const getIcon = (category) => {
   switch (category) {
     case 'Academic Excellence':
-      return <FaGraduationCap size={18} />;
+      return <GraduationCap className="w-5 h-5" />;
     case 'Hackathon & Engineering':
-      return <FaAward size={18} />;
+      return <Award className="w-5 h-5" />;
     case 'Algorithmic Problem Solving':
-      return <FaCode size={18} />;
-    case 'Competitive Programming':
+      return <Code2 className="w-5 h-5" />;
     default:
-      return <FaTrophy size={18} />;
+      return <Trophy className="w-5 h-5" />;
   }
 };
 
 const Achievements = () => {
+  const [showAllMobile, setShowAllMobile] = useState(false);
+
   return (
-    <section id="achievements" className="py-12 sm:py-16 bg-[#171A21] relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
-        
+    <section
+      id="achievements"
+      className="py-10 sm:py-16 lg:py-20 bg-[var(--bg-primary)] border-b border-[var(--border-subtle)]"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
         {/* Section Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 15 }}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center space-y-2"
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.35 }}
+          className="max-w-2xl space-y-2"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1D212B] border border-[#2A303F] text-xs font-semibold text-[#8FAE5D] uppercase tracking-wider">
+          <p className="text-xs sm:text-sm font-mono font-semibold uppercase tracking-wider text-[var(--accent-text)]">
             Achievements
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F5F5F5]">
-            Key <span className="text-olive-gradient">Milestones</span>
+          </p>
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+            Key Milestones
           </h2>
-          <p className="text-sm text-[#B8BDC8] max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-[var(--text-secondary)]">
             Recognitions across competitive programming, hackathons, software development, and academics.
           </p>
         </motion.div>
 
-        {/* Achievements Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {achievementsData.map((item) => (
-            <motion.div
+        {/* Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          {achievementsData.map((item, idx) => (
+            <motion.article
               key={item.id}
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="card-craft p-6 flex flex-col justify-between space-y-4"
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.35, delay: idx * 0.04 }}
+              className={`surface-card p-5 sm:p-6 flex-col justify-between gap-3.5 sm:gap-4 ${
+                !showAllMobile && idx >= 3 ? 'hidden sm:flex' : 'flex'
+              }`}
             >
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <div className="p-2.5 rounded-[10px] bg-[#8FAE5D]/15 text-[#8FAE5D]">
-                    {getAchievementIcon(item.category)}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="p-2.5 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-text)]">
+                    {getIcon(item.category)}
                   </div>
-                  <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded bg-[#0F1115] text-[#A7C97D] border border-[#2A303F]">
-                    {item.badge}
+                  <span className="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-[var(--bg-secondary)] text-[var(--accent-text)] border border-[var(--border-subtle)]">
+                    {item.metric}
                   </span>
                 </div>
 
-                <div className="text-[11px] font-mono text-[#8FAE5D] uppercase tracking-wider">
-                  {item.category}
+                <div>
+                  <p className="text-xs font-mono uppercase tracking-wider text-[var(--accent-text)]">
+                    {item.category}
+                  </p>
+                  <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] mt-1">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed mt-1.5">
+                    {item.description}
+                  </p>
                 </div>
-
-                <h3 className="text-lg font-bold text-[#F5F5F5] pt-0.5">
-                  {item.title}
-                </h3>
-
-                <p className="text-xs sm:text-sm text-[#B8BDC8] leading-relaxed pt-1">
-                  {item.subtitle}
-                </p>
               </div>
 
-              <div className="pt-3 border-t border-[#2A303F]/50 flex items-center justify-between text-xs font-mono text-gray-400">
+              <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
                 <span>{item.date}</span>
-                <span className="text-[#8FAE5D] font-bold">{item.highlight}</span>
+                <span className="text-[var(--accent-text)] font-semibold">{item.highlight}</span>
               </div>
-
-            </motion.div>
+            </motion.article>
           ))}
         </div>
 
+        {/* Mobile Show All Button */}
+        {achievementsData.length > 3 && (
+          <div className="flex justify-center sm:hidden">
+            <button
+              type="button"
+              onClick={() => setShowAllMobile((prev) => !prev)}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-primary)] cursor-pointer"
+            >
+              <span>
+                {showAllMobile
+                  ? 'Show fewer milestones'
+                  : `Show all ${achievementsData.length} milestones`}
+              </span>
+              {showAllMobile ? (
+                <ChevronUp className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

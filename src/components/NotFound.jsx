@@ -1,29 +1,29 @@
-import React from 'react';
-import { FaHome, FaExclamationTriangle } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
+import { Home, AlertTriangle } from 'lucide-react';
 
 const NotFound = () => {
   return (
-    <div className="min-h-screen bg-[#0F1115] bg-grid-pattern flex items-center justify-center p-4">
-      <div className="card-craft p-10 max-w-md w-full text-center space-y-6">
-        <div className="w-16 h-16 rounded-full bg-[#8FAE5D]/15 text-[#8FAE5D] border border-[#8FAE5D]/30 flex items-center justify-center mx-auto text-2xl">
-          <FaExclamationTriangle />
+    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] flex items-center justify-center p-4">
+      <div className="surface-card p-8 sm:p-10 max-w-md w-full text-center space-y-6">
+        <div className="w-16 h-16 rounded-full bg-[var(--accent-soft)] text-[var(--accent-text)] flex items-center justify-center mx-auto">
+          <AlertTriangle className="w-7 h-7" />
         </div>
 
         <div className="space-y-2">
-          <h1 className="text-6xl font-extrabold font-mono text-[#8FAE5D]">404</h1>
-          <h2 className="text-xl font-bold text-[#F5F5F5]">Page Not Found</h2>
-          <p className="text-xs text-[#B8BDC8] leading-relaxed">
-            The page or algorithmic route you are looking for does not exist or has been moved.
+          <h1 className="text-5xl font-extrabold font-mono text-[var(--accent-text)]">404</h1>
+          <h2 className="text-xl font-bold text-[var(--text-primary)]">Page Not Found</h2>
+          <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+            The route you requested does not exist or may have moved.
           </p>
         </div>
 
-        <a
-          href="/"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-[12px] bg-[#8FAE5D] text-[#0F1115] font-semibold text-xs hover:bg-[#A7C97D] transition-colors"
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-on-solid)] font-semibold text-sm transition-colors"
         >
-          <FaHome size={14} />
+          <Home className="w-4 h-4" />
           <span>Return to Portfolio</span>
-        </a>
+        </Link>
       </div>
     </div>
   );
